@@ -1,0 +1,82 @@
+{
+  "observations": 1116,
+  "point_forecasts": 10800,
+  "cells": 36,
+  "phase_summary": {
+    "2010-2019": {
+      "cells": 12,
+      "methods": {
+        "last_value": {
+          "macro_mean_relative_mae": 1,
+          "winning_cells_including_ties": 0
+        },
+        "mean_3": {
+          "macro_mean_relative_mae": 1.14563,
+          "winning_cells_including_ties": 2
+        },
+        "seasonal_naive": {
+          "macro_mean_relative_mae": 2.859825,
+          "winning_cells_including_ties": 0
+        },
+        "drift_24": {
+          "macro_mean_relative_mae": 0.797686,
+          "winning_cells_including_ties": 9
+        },
+        "damped_ols_24": {
+          "macro_mean_relative_mae": 1.024542,
+          "winning_cells_including_ties": 1
+        }
+      }
+    },
+    "2020-2021": {
+      "cells": 12,
+      "methods": {
+        "last_value": {
+          "macro_mean_relative_mae": 1,
+          "winning_cells_including_ties": 3
+        },
+        "mean_3": {
+          "macro_mean_relative_mae": 1.143121,
+          "winning_cells_including_ties": 1
+        },
+        "seasonal_naive": {
+          "macro_mean_relative_mae": 2.335126,
+          "winning_cells_including_ties": 0
+        },
+        "drift_24": {
+          "macro_mean_relative_mae": 0.988685,
+          "winning_cells_including_ties": 8
+        },
+        "damped_ols_24": {
+          "macro_mean_relative_mae": 1.378747,
+          "winning_cells_including_ties": 0
+        }
+      }
+    },
+    "2022-2024": {
+      "cells": 12,
+      "methods": {
+        "last_value": {
+          "macro_mean_relative_mae": 1,
+          "winning_cells_including_ties": 5
+        },
+        "mean_3": {
+          "macro_mean_relative_mae": 1.065477,
+          "winning_cells_including_ties": 2
+        },
+        "seasonal_naive": {
+          "macro_mean_relative_mae": 2.340273,
+          "winning_cells_including_ties": 2
+        },
+        "drift_24": {
+          "macro_mean_relative_mae": 1.381013,
+          "winning_cells_including_ties": 1
+        },
+        "damped_ols_24": {
+          "macro_mean_relative_mae": 1.75934,
+          "winning_cells_including_ties": 4
+        }
+      }
+    }
+  }
+}
