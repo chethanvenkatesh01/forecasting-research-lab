@@ -15,3 +15,6 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: python -m unittest -v
       - run: python -c "import json, forecast; r=forecast.run(); r.pop('rows'); assert r == json.load(open('summary.json'))"
+      - if: matrix.python-version == '3.12'
+        run: python verify_forecast_selection.py
+
