@@ -78,3 +78,15 @@ The public extract is the revised, seasonally adjusted vintage available at retr
 ## Provenance
 
 Original clean-room implementation of elementary forecasting and evaluation methods. Synthetic data generated from a documented seed. Python standard library only.
+
+## Experiment 03 · Temporally validated forecasting and empirical intervals
+
+[Protocol](FORECAST_SELECTION_PROTOCOL.md) · [Study and results](FORECAST_SELECTION_STUDY.md) · [Result fixture](forecast_selection_results.json)
+
+Seven public Census categories, 2,604 historical observations, 20,160 point forecasts and 15,372 eligible interval forecasts. Validation targets 2010–2013 select only Holt and direct ridge hyperparameters; an evaluation-target embargo in 2014 ensures all 2015–2024 test forecast origins follow tuning. Four baseline comparisons and explicit calibration maturity reveal changing performance across periods. No public LLM or foundation model was executed; the data are revised historical vintage and the results are descriptive.
+
+```bash
+python forecast_selection.py --summary-only
+python verify_forecast_selection.py
+```
+
