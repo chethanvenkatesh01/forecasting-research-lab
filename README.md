@@ -45,9 +45,35 @@ Seasonal naïve is strongest by mean MAE in the first two regimes, while moving 
 
 ## Limitations
 
-All series are synthetic and independent across seeds; the experiments are not enterprise or customer benchmarks. The chosen generating processes favour or disadvantage particular methods. Period and window sizes are fixed by design, not tuned against the evaluation segment. There are no learned models, multi-step forecasts, covariates, temporal cross-series dependencies or formal uncertainty estimates around the summary. Extension to public real-world datasets, Croston-type intermittent methods and modern learned baselines belongs to future experiments.
+All series are synthetic and independent across seeds; the experiments are not enterprise or customer benchmarks. The chosen generating processes favour or disadvantage particular methods. Period and window sizes are fixed by design, not tuned against the evaluation segment. There are no learned models, multi-step forecasts, covariates, temporal cross-series dependencies or formal uncertainty estimates around the summary. Extension to public real-world datasets is provided in Experiment 02 below; Croston-type intermittent methods and modern learned baselines remain future work.
 
 Six local regression tests passed on Python 3.14.2, testing chronological exposure, interval calibration separation, exact seasonal behavior, invalid input and determinism.
+
+## Experiment 02 · Historical U.S. retail sales
+
+[Data provenance](DATA_PROVENANCE.md) · [Frozen source fixture](data/census_retail_1994_2024.json) · [Verified summary](census_summary.json)
+
+This independent retrospective study tests five simple, fixed baselines across three U.S. Census Bureau seasonally adjusted monthly aggregate sales series (retail and food services, clothing and accessories, and nonstore retail). The frozen extract has 1,116 observations from January 1994 through December 2024. The evaluation targets January 2010 through December 2024 at horizons 1, 3, 6 and 12 months, with the exact same target dates for every method and horizon. Each method receives only the prefix through its forecast origin.
+
+```bash
+python census_backtest.py --summary-only
+python census_backtest.py
+python -m unittest -v
+```
+
+Methods are last observed value, trailing-three mean, seasonal naive, 24-month endpoint drift and a 24-month least-squares level/trend forecast with fixed 0.8 trend damping. All windows and methods are fixed for this experiment; there is no tuning against target errors. The 10,800 point forecasts cover 36 series × period × horizon cells, each scored for absolute error, RMSE, signed bias, initial lag-one MASE and MAE relative to last-value. The table below equally weights the 12 cell-level relative MAE values per period. Lower is better; 1.0 denotes parity with last-value.
+
+| Method | 2010–2019 | 2020–2021 | 2022–2024 |
+| --- | ---: | ---: | ---: |
+| last_value | 1.000 | 1.000 | 1.000 |
+| mean_3 | 1.146 | 1.143 | 1.065 |
+| seasonal_naive | 2.860 | 2.335 | 2.340 |
+| drift_24 | 0.798 | 0.989 | 1.381 |
+| damped_ols_24 | 1.025 | 1.379 | 1.759 |
+
+Endpoint drift had roughly 20.2% lower macro relative MAE than last-value for 2010–2019; the gap narrowed to 1.1% for 2020–2021 and reversed to 38.1% higher for 2022–2024. Last-value had lower macro relative MAE than the other tested baselines in 2022–2024. These are retrospective descriptive comparisons, not statistical significance claims or a recommended forecasting policy.
+
+The public extract is the revised, seasonally adjusted vintage available at retrieval, not a collection of point-in-time vintages. Thus the computation is chronological given the fixture but is **not** a real-time vintage-correct backtest: revisions and seasonal adjustment may embody later information. Period boundaries are descriptive historical groupings, not independently randomized treatments; rolling errors, horizons, and overlapping aggregate categories are dependent. Sales are nominal revenue, not unit demand; no causal inference, learned model, uncertainty interval, or enterprise performance claim is made. Seven additional regression tests cover fixture anchors, dates, method behavior, chronological isolation and evaluation counts.
 
 ## Provenance
 
